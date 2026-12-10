@@ -1,6 +1,6 @@
 # Antrian Barber — Backend (FastAPI + PostgreSQL)
 
-REST API demo untuk katalog layanan, ketersediaan slot, dan reservasi. Belum production-ready dan belum memiliki login admin.
+REST API demo untuk katalog layanan, ketersediaan slot, reservasi, dan area staf (antrean, laporan, jadwal). Belum production-ready.
 
 ## Prasyarat
 - Python 3.11+ (diuji di 3.12/3.13)

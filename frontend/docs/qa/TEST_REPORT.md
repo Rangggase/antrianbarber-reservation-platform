@@ -75,7 +75,7 @@ Screenshot bukti:
 
 ## 5. Tahap QA selanjutnya
 
-- Ukur Lighthouse pada deployment publik setelah ada hosting.
+- Ukur Lighthouse pada deployment publik (Vercel).
 - Tambahkan pengujian lintas browser (Firefox/WebKit) dan perangkat nyata.
 - Evaluasi aksesibilitas keyboard dan screen reader secara manual.
 - Jalankan kembali seluruh tes setelah integrasi backend API.

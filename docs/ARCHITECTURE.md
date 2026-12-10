@@ -126,5 +126,5 @@ Tes Playwright memakai mock API yang menulis header CORS sendiri, jadi kecocokan
 - Belum ada penguncian akun setelah banyak percobaan login (baru pembatasan per klien).
 - Token staf disimpan di `sessionStorage` (rentan terhadap XSS bila ada celah injeksi).
 - Nomor HP disimpan apa adanya; belum ada penghapusan otomatis. Gunakan data fiktif.
-- Belum ada notifikasi, pembayaran, atau deployment publik; CI belum pernah dijalankan di GitHub.
+- Belum ada notifikasi atau pembayaran. Yang di-deploy publik baru frontend dalam mode demo; backend belum di-hosting.
 - Skor Lighthouse diukur ulang pada 15 November 2026 (setelah Sprint 5); hasil UAT masih berasal dari rilis frontend v2.1e.

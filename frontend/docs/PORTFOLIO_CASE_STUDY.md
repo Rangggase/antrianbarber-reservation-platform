@@ -14,7 +14,7 @@ Antrian Barber bermula dari proyek pemrograman web dasar di awal perkuliahan. Ve
 
 ## Solusi yang dikembangkan
 
-Website dibangun kembali dengan React, TypeScript, Vite, React Router, Tailwind CSS, dan komponen UI. Form reservasi diubah menjadi wizard empat langkah. Pengguna dapat memilih layanan dan barber ilustratif, menentukan jadwal preferensi, lalu memperoleh tiket demo yang tersimpan di browser sendiri.
+Website dibangun kembali dengan React, TypeScript, Vite, React Router, Tailwind CSS, dan komponen UI. Form reservasi diubah menjadi wizard tiga langkah. Pengguna dapat memilih layanan dan barber ilustratif, menentukan jadwal preferensi, lalu memperoleh tiket demo yang tersimpan di browser sendiri.
 
 Tahap berikutnya menambahkan backend FastAPI + PostgreSQL. Pelanggan dapat memesan slot yang benar-benar kosong dan memeriksa nomor antrean serta perkiraan waktu tunggu. Admin dan barber masuk ke area staf untuk mengonfirmasi booking, menjalankan antrean harian, melihat laporan (pendapatan, tingkat tidak hadir, jam tersibuk), dan mengatur jam kerja serta cuti barber. Frontend tetap bisa berjalan mandiri dalam mode demo; mode API dipilih saat build. Gambaran sistem ada di [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md) dan skema database di [docs/DATABASE.md](../../docs/DATABASE.md).
 
@@ -33,11 +33,10 @@ Tahap berikutnya menambahkan backend FastAPI + PostgreSQL. Pelanggan dapat memes
 ## Hasil terukur
 
 - 10/10 pengujian manual yang dilakukan pengembang lulus.
-- 19/19 Playwright E2E pada Chromium lokal lulus.
 - Lighthouse Beranda (median 3 kali jalan, setelah redesain Karcis): Desktop 100 Performance, 100 Accessibility, 100 Best Practices, 92 SEO; Mobile 95 / 100 / 100 / 92. Performance mobile semula 80 (LCP 4,7 detik) karena foto hero dimuat dari host eksternal; setelah foto dijadikan webp lokal (50–89 KB, dari 478 KB) LCP turun menjadi sekitar 2,6 detik.
 - Lighthouse Reservasi: Desktop 100 / 100 / 100 / 91; Mobile 97 / 100 / 100 / 91.
 
-Pengukuran memakai Lighthouse 12.6.1 pada build produksi lokal (`vite preview`), 15 November 2026. Angka rilis v2.1e sebelumnya (Beranda 100/95/100/92, Reservasi 99/96/100/91) tidak dibandingkan langsung karena mode perangkatnya tidak pernah dipastikan. Untuk backend dan area staf (diukur pada mesin pengembang, bukan di CI):
+Pengukuran memakai Lighthouse 12.6.1 pada build produksi lokal (`vite preview`), 15 November 2026. Angka rilis v2.1e sebelumnya (Beranda 100/95/100/92, Reservasi 99/96/100/91) tidak dibandingkan langsung karena mode perangkatnya tidak pernah dipastikan. Untuk backend dan area staf (diukur pada mesin pengembang; tes backend juga berjalan di GitHub Actions):
 
 - 118 tes backend lulus: 104 pada SQLite dan 14 pada PostgreSQL asli (constraint, migrasi bolak-balik, balapan konkurensi).
 - 63 tes Playwright lulus: 29 baseline demo (termasuk shell pelanggan), 14 area staf, 3 build produksi memakai API, 5 dengan API di-mock, dan 12 untuk sistem desain.
@@ -58,4 +57,4 @@ Tahap backend menambah tiga pelajaran lain:
 
 ## Tahap lanjutan
 
-Belum dikerjakan: deployment publik, notifikasi ke pelanggan, penguncian akun setelah banyak percobaan login, rate limiter bersama untuk banyak proses, dan kebijakan retensi data pribadi. Daftar batasan yang diketahui ada di [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md).
+Frontend sudah di-deploy sebagai [demo publik](https://antrianbarber-reservation-platform.vercel.app). Belum dikerjakan: hosting backend, notifikasi ke pelanggan, penguncian akun setelah banyak percobaan login, rate limiter bersama untuk banyak proses, dan kebijakan retensi data pribadi. Daftar batasan yang diketahui ada di [docs/ARCHITECTURE.md](../../docs/ARCHITECTURE.md).

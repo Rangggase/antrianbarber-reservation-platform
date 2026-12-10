@@ -2,15 +2,17 @@
 
 **A modern barbershop booking experience built with React and TypeScript.**
 
-[![React](https://img.shields.io/badge/React-TypeScript-149eca?logo=react&logoColor=white)](https://react.dev/) [![Vite](https://img.shields.io/badge/Vite-Frontend-646cff?logo=vite&logoColor=white)](https://vite.dev/) [![Playwright](https://img.shields.io/badge/Playwright-19%2F19%20passed-2e7d32?logo=playwright&logoColor=white)](https://playwright.dev/)
+[![React](https://img.shields.io/badge/React-TypeScript-149eca?logo=react&logoColor=white)](https://react.dev/) [![Vite](https://img.shields.io/badge/Vite-Frontend-646cff?logo=vite&logoColor=white)](https://vite.dev/) [![Playwright](https://img.shields.io/badge/Playwright-E2E-2e7d32?logo=playwright&logoColor=white)](https://playwright.dev/)
 
-Antrian Barber transforms an early web-programming project into a responsive, multi-page reservation demo. Visitors can explore grooming services, view barber profiles, browse hairstyle inspiration, and complete a four-step booking flow.
+[Live demo](https://antrianbarber-reservation-platform.vercel.app) · [Project overview](../README.md)
 
-> **Project status — Fullstack demo (v2.4, in development).** The UI works in two modes. In **demo mode** (default, and the only mode in production builds) reservations are saved only in the current browser using `localStorage`. In **API mode** (`VITE_DATA_SOURCE=api` plus `VITE_API_BASE_URL`, in dev or at build time; see `.env.example`) the UI uses the FastAPI backend in `../backend` for catalog, availability and bookings. The default stays demo mode until a backend is deployed. A staff area (`/staff/login`, API mode only) lets admins and barbers confirm bookings, run the queue and see queue numbers; customers see their queue number and estimated wait under "Antreanku". There is no payment processing or active barbershop service. All staff profiles, prices, schedules, and tickets are illustrative. Please use fictional customer information.
+Antrian Barber transforms an early web-programming project into a responsive, multi-page reservation demo. Visitors can explore grooming services, view barber profiles, browse hairstyle inspiration, and complete a three-step booking flow.
 
-![Antrian Barber homepage preview](docs/assets/home-preview.webp)
+> **Project status — Fullstack demo (v2.4, in development).** The UI works in two modes. In **demo mode** (default, used by the public demo) reservations are saved only in the current browser using `localStorage`. In **API mode** (`VITE_DATA_SOURCE=api` plus `VITE_API_BASE_URL`, in dev or at build time; see `.env.example`) the UI uses the FastAPI backend in `../backend` for catalog, availability and bookings. The default stays demo mode until a backend is deployed; only the frontend is hosted today. A staff area (`/staff/login`, API mode only) lets admins and barbers confirm bookings, run the queue and see queue numbers; customers see their queue number and estimated wait under "Antreanku". There is no payment processing or active barbershop service. All staff profiles, prices, schedules, and tickets are illustrative. Please use fictional customer information.
 
-*Screenshot of the locally running customer website; no public deployment is claimed.*
+![Antrian Barber homepage preview](../docs/screenshots/home.webp)
+
+*Screenshot of the public demo, running in demo mode.*
 
 ## What it does
 
@@ -19,11 +21,11 @@ Antrian Barber transforms an early web-programming project into a responsive, mu
 - **Service catalog:** service descriptions, example prices and durations, with a direct path into booking.
 - **Barber selection:** illustrative profiles and preselection from the barber directory.
 - **Interactive inspiration gallery:** filterable hairstyle references.
-- **Four-step booking wizard:** service → barber and preferred schedule → demo customer information → confirmation.
+- **Three-step booking wizard:** service and barber → time → customer information and ticket.
 - **Demo tickets:** client-side ticket creation, local persistence after refresh, duplicate-check logic, and cancellation.
 - **Usability details:** client-side validation, accessible control labels, and a route for unknown URLs.
 
-![Reservation wizard preview](docs/assets/booking-preview.webp)
+![Reservation wizard preview](../docs/screenshots/booking.webp)
 
 ## Tech stack
 
@@ -116,7 +118,7 @@ These replace the v2.1e figures (Home 100 / 95 / 100 / 92, Booking 99 / 96 / 100
 
 ## What's next
 
-The backend (FastAPI, PostgreSQL, SQLAlchemy, Alembic) and API-mode integration exist, including production builds. Planned next: PostgreSQL-backed tests, a protected admin/barber dashboard with queue status management, and reporting. See the [roadmap](docs/ROADMAP.md).
+The backend (FastAPI, PostgreSQL, SQLAlchemy, Alembic), API-mode integration, the staff dashboard, and reporting are in place. Not built yet: a hosted backend, customer notifications, and a data-retention policy. See the [roadmap](docs/ROADMAP.md).
 
 ## Project background
 
